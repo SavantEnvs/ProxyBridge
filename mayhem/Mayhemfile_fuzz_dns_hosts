@@ -1,0 +1,9 @@
+project: savantenvs/ProxyBridge
+target: fuzz_dns_hosts
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_dns_hosts/testsuite
+cmds:
+  - cmd: /mayhem/build/mayhem/fuzz_dns_hosts
+    libfuzzer: true
+    timeout: 10

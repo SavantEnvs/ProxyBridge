@@ -1,0 +1,9 @@
+project: savantenvs/ProxyBridge
+target: fuzz_profile
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_profile/testsuite
+cmds:
+  - cmd: /mayhem/build/mayhem/fuzz_profile
+    libfuzzer: true
+    timeout: 10
