@@ -1,0 +1,11 @@
+{ "Version": "1.0", "LocalhostViaProxy": false, "IsTrafficLoggingEnabled": true,
+  "ProxyConfigs": [
+    { "Id": 1, "Type": "socks5", "Host": "127.0.0.1", "Port": "1080", "Username": "", "Password": "" },
+    { "Id": 2, "Name": "corp", "Type": "http", "Host": "10.0.0.2", "Port": "8080", "Username": "bob", "Password": "p\"w", "SendDomainToProxy": true }
+  ],
+  "ProxyRules": [
+    { "ProcessName": "chrome.exe", "TargetHosts": "*", "TargetPorts": "*", "Protocol": "TCP", "Action": "PROXY", "IsEnabled": true, "ProxyConfigId": 1 },
+    { "ProcessName": "firefox.exe", "TargetHosts": "192.168.*.*", "TargetPorts": "80;443", "TargetDomains": "*.github.com",      "Protocol": "BOTH", "Action": "PROXY", "IsEnabled": false, "ProxyConfigId": 2 },
+    { "ProcessName": "x", "Protocol": "UDP", "Action": "BLOCK" }
+  ],
+  "LogFilters": [ { "Mode": "Hide", "ProcessName": "x" } ] }

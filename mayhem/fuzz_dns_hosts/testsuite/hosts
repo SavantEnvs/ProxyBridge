@@ -1,0 +1,5 @@
+127.0.0.1 localhost
+# comment
+10.0.0.5  intranet.Corp intranet  # x
+192.168.1.1	router.lan
+::1 ip6-localhost
